@@ -173,5 +173,115 @@ namespace Practice_Linq___Task
             foreach (var game in selectedGames)
                 Console.WriteLine($"{game.MatchYear} {game.Game}, Result for team1: {game.Result}");
         }
+
+        static void Query10(List<FootballGame> games)
+        {
+            var selectedGames = games
+                .Where(g => g.Tournament == "Gold Cup")
+                .Where(g => g.Date.Year == 2023 && g.Date.Month == 7)
+                .Skip(4)
+                .Take(6);
+
+            Console.WriteLine("\n======================== QUERY 10 ========================");
+
+            foreach (var game in selectedGames)
+                PrintGame(game);
+        }
+
+        static void Query11(List<FootballGame> games)
+        {
+            var selectedCountries = games
+                .Where(g => g.Date.Year == 2020)
+                .Select(g => g.Country)
+                .Distinct()
+                .OrderBy(country => country)
+                .Take(10);
+
+            Console.WriteLine("\n======================== QUERY 11 ========================");
+
+            foreach (var country in selectedCountries)
+                Console.WriteLine(country);
+        }
+
+        static void Query12(List<FootballGame> games)
+        {
+            var selectedTournaments = games
+                .Where(g => g.Date.Year >= 2022)
+                .GroupBy(g => g.Tournament)
+                .Select(group => new
+                {
+                    Tournament = group.Key,
+                    Count = group.Count()
+                })
+                .Where(t => t.Count > 200)
+                .OrderByDescending(t => t.Count);
+
+            Console.WriteLine("\n======================== QUERY 12 ========================");
+
+            foreach (var t in selectedTournaments)
+                Console.WriteLine($"{t.Tournament} - {t.Count}");
+        }
+
+        static void Query13(List<FootballGame> games)
+        {
+
+
+            var selectedCountries = games
+                .Where(g => g.Neutral)
+                .GroupBy(g => g.Country)
+                .Select(group => new
+                {
+                    Country = group.Key,
+                    Count = group.Count()
+                })
+                .OrderByDescending(c => c.Count)
+                .Take(3);
+
+            Console.WriteLine("\n======================== QUERY 13 ========================");
+
+            foreach (var c in selectedCountries)
+                Console.WriteLine($"{c.Country} - {c.Count}");
+        }
+
+        static void Query14(List<FootballGame> games)
+        {
+
+
+            var selectedTournaments = games
+                .GroupBy(g => g.Tournament)
+                .Select(group => new
+                {
+                    Tournament = group.Key,
+                    AvgGoals = group.Average(g => g.Home_score + g.Away_score)
+                })
+                .OrderByDescending(t => t.AvgGoals)
+                .Take(5);
+
+            Console.WriteLine("\n======================== QUERY 14 ========================");
+
+            foreach (var t in selectedTournaments)
+                Console.WriteLine($"{t.Tournament} - {t.AvgGoals:F2}");
+        }
+
+        static void Query15(List<FootballGame> games)
+        {
+            var selectedTeams = games
+                .SelectMany(g => new[] { g.Home_team, g.Away_team })
+                .GroupBy(team => team)
+                .Select(group => new
+                {
+                    Team = group.Key,
+                    Count = group.Count()
+                })
+                .Where(t => t.Count == 1)
+                .OrderBy(t => t.Team);
+
+            Console.WriteLine("\n======================== QUERY 15 ========================");
+
+            foreach (var t in selectedTeams)
+                Console.WriteLine($"{t.Team} - {t.Count}");
+        }
     }
 }
+
+

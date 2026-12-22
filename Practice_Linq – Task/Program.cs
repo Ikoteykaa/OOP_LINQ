@@ -16,6 +16,7 @@ namespace Practice_Linq___Task
             Query2(games);
             Query3(games);
             Query4(games);
+            Query5(games);
         }
 
         static List<FootballGame> ReadFromFileJson(string path)
@@ -81,6 +82,19 @@ namespace Practice_Linq___Task
                          || g.Home_team == "Germany" && g.Home_score < g.Away_score);
 
             Console.WriteLine("\n======================== QUERY 4 ========================");
+
+            foreach (var game in selectedGames)
+                PrintGame(game);
+        }
+        static void Query5(List<FootballGame> games)
+        {
+            var selectedGames = games
+                .Where(g => g.Tournament == "UEFA Euro qualification")
+                .Where(g => g.City == "Kyiv" || g.City == "Kharkiv")
+                .Where(g => g.Home_team == "Ukraine" && g.Home_score > g.Away_score
+                         || g.Away_team == "Ukraine" && g.Away_score > g.Home_score);
+
+            Console.WriteLine("\n======================== QUERY 5 ========================");
 
             foreach (var game in selectedGames)
                 PrintGame(game);

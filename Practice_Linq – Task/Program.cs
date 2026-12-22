@@ -20,6 +20,11 @@ namespace Practice_Linq___Task
             Query6(games);
             Query7(games);
             Query8(games);
+            Query9(games);
+            Query10(games);
+            Query11(games);
+            Query12(games);
+
 
         }
 
@@ -149,6 +154,24 @@ namespace Practice_Linq___Task
 
             foreach (var game in selectedGames)
                 Console.WriteLine($"{game.MatchYear} {game.Team1} - {game.Team2}, Goals: {game.Goals}");
+        }
+        static void Query9(List<FootballGame> games)
+        {
+            var selectedGames = games
+                .Where(g => g.Tournament == "UEFA Nations League" && g.Date.Year == 2023)
+                .Select(g => new
+                {
+                    MatchYear = g.Date.Year,
+                    Game = $"{g.Home_team}-{g.Away_team}",
+                    Result = g.Home_score > g.Away_score ? "Win"
+                           : g.Home_score < g.Away_score ? "Loss"
+                           : "Draw"
+                });
+
+            Console.WriteLine("\n======================== QUERY 9 ========================");
+
+            foreach (var game in selectedGames)
+                Console.WriteLine($"{game.MatchYear} {game.Game}, Result for team1: {game.Result}");
         }
     }
 }

@@ -19,6 +19,7 @@ namespace Practice_Linq___Task
             Query5(games);
             Query6(games);
             Query7(games);
+            Query8(games);
 
         }
 
@@ -130,6 +131,24 @@ namespace Practice_Linq___Task
                 PrintGame(g);
             else
                 Console.WriteLine("Матч не знайдено.");
+        }
+        static void Query8(List<FootballGame> games)
+        {
+            var selectedGames = games
+                .Where(g => g.Tournament == "UEFA Euro" && g.Date.Year == 2012)
+                .Where(g => g.Country == "Ukraine")
+                .Select(g => new
+                {
+                    MatchYear = g.Date.Year,
+                    Team1 = g.Home_team,
+                    Team2 = g.Away_team,
+                    Goals = g.Home_score + g.Away_score
+                });
+
+            Console.WriteLine("\n======================== QUERY 8 ========================");
+
+            foreach (var game in selectedGames)
+                Console.WriteLine($"{game.MatchYear} {game.Team1} - {game.Team2}, Goals: {game.Goals}");
         }
     }
 }

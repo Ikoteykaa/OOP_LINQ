@@ -18,6 +18,8 @@ namespace Practice_Linq___Task
             Query4(games);
             Query5(games);
             Query6(games);
+            Query7(games);
+
         }
 
         static List<FootballGame> ReadFromFileJson(string path)
@@ -112,6 +114,22 @@ namespace Practice_Linq___Task
 
             foreach (var game in selectedGames)
                 PrintGame(game);
+        }
+
+        static void Query7(List<FootballGame> games)
+        {
+
+            FootballGame? g = games
+                .Where(x => x.Date.Year == 2023)
+                .FirstOrDefault(x => x.Home_team == "Ukraine" && x.Home_score > x.Away_score
+                                  || x.Away_team == "Ukraine" && x.Away_score > x.Home_score);
+
+            Console.WriteLine("\n======================== QUERY 7 ========================");
+
+            if (g != null)
+                PrintGame(g);
+            else
+                Console.WriteLine("Матч не знайдено.");
         }
     }
 }
